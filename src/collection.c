@@ -89,6 +89,7 @@ void collection_ensure_capacity(struct collection *col, size_t capacity)
 		void **newlist = realloc(col->list, sizeof(void*) * capacity);
 		assert(newlist);
 		col->list = newlist;
+		INIT_NULL(&col->list[col->capacity], capacity - col->capacity);
 		col->capacity = capacity;
 	}
 
@@ -151,10 +152,10 @@ void collection_copy(struct collection *dest, struct collection *src)
 	assert(src);
 	assert(src->list);
 	assert(dest);
-	assert(dest->list);
 
 	dest->capacity = src->capacity;
 	dest->list = malloc(sizeof(void*) * src->capacity);
+	assert(dest->list);
 
 	memcpy(dest->list, src->list, sizeof(void*) * src->capacity);
 }
